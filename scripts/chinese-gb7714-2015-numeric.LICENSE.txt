@@ -1,0 +1,9 @@
+Style: China National Standard GB/T 7714-2015 (numeric, 中文)
+Source: https://github.com/citation-style-language/styles/blob/23835fd8cdf5c89f43acfbd9116d588dbd230091/china-national-standard-gb-t-7714-2015-numeric.csl
+Author: 牛耕田
+Contributor: Zeping Lee
+License: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
+License URL: https://creativecommons.org/licenses/by-sa/3.0/
+
+The CSL file in this directory is distributed unmodified under the license
+above. See scripts/chinese-gb7714-2015-numeric.csl for its embedded metadata.

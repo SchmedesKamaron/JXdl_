@@ -1,19 +1,43 @@
-#!/bin/bash
-# 转换为 Word 格式（需要安装 pandoc）
+#!/usr/bin/env bash
+# 将 LaTeX 论文源文件转换为 Word（需要 Pandoc 2.11+）。
 # 用法：bash scripts/word-export.sh
 
-set -e
-cd "$(dirname "$0")/.."
+set -euo pipefail
 
-echo "转换 PDF → Word（通过 Pandoc）..."
-echo "注意：Pandoc 转换为七八成相似，复杂公式/图表位置需手动调整"
+ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
 
-pandoc thesis-main.tex \
+MAIN="thesis-main.tex"
+BIBLIOGRAPHY="references/references.bib"
+CSL="scripts/chinese-gb7714-2015-numeric.csl"
+OUTPUT="thesis-main.docx"
+
+if ! command -v pandoc >/dev/null 2>&1; then
+  echo "错误：未找到命令 'pandoc'，请先安装 Pandoc 并确保其已加入 PATH。" >&2
+  exit 1
+fi
+
+for required_file in "$MAIN" "$BIBLIOGRAPHY" "$CSL"; do
+  if [[ ! -f "$required_file" ]]; then
+    echo "错误：缺少必需文件 '$required_file'。" >&2
+    exit 1
+  fi
+done
+
+echo "==> 转换 LaTeX → Word（通过 Pandoc）..."
+echo "==> 注意：复杂公式、图表位置与分页仍需在 Word 中人工校对。"
+
+pandoc "$MAIN" \
   --from=latex \
   --to=docx \
-  --output=thesis-main.docx \
-  --bibliography=references/references.bib \
-  --csl=scripts/chinese-gb7714-2015-numeric.csl \
-  2>&1
+  --citeproc \
+  --bibliography="$BIBLIOGRAPHY" \
+  --csl="$CSL" \
+  --output="$OUTPUT"
 
-echo "输出：thesis-main.docx（请手动检查格式）"
+if [[ ! -s "$OUTPUT" ]]; then
+  echo "错误：转换完成但未生成有效输出文件 '$OUTPUT'。" >&2
+  exit 1
+fi
+
+echo "==> 输出：$OUTPUT"

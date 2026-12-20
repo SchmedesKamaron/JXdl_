@@ -34,6 +34,13 @@ notes/
 # 最终 PDF 输出（用 git-lfs 或单独管理）
 # *.pdf   # 若想跟踪 PDF 请注释此行
 thesis-main.pdf
+thesis-main.docx
+
+# Python 静态检查产物
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 
 # 草稿目录（不提交）
 drafts/
@@ -65,13 +72,6 @@ desktop.ini
 *.swp
 *.swo
 *~
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-.venv/
-venv/
 
 # 临时文件
 *.tmp

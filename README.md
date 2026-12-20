@@ -20,7 +20,7 @@
 | 页眉页脚 | 北大模板结构；文字为“江西电力职业技术学院毕业论文”及章标题 |
 | 摘要与目录 | 中文摘要、英文 `ABSTRACT`、关键词与目录样式与北大模板一致 |
 | 参考文献 | `biblatex` + `gb7714-2015` + Biber，与北大模板一致 |
-| 文档类 | `pkuthss.cls` 派生为 `jxdlthesis.cls`，版式代码未改动 |
+| 文档类 | `pkuthss.cls` 派生为 `jxdlthesis.cls`，保留上游结构并按本校要求调整 |
 | 标识图片 | 删除 `pkulogo.eps`、`pkuword.eps`；新增 `figures/jxdl-logo.png` 作为封面校徽/校名图标 |
 | 文案 | 学校名称、论文类型、版权声明、原创性声明与示例条目已改为本校文本 |
 
@@ -31,6 +31,8 @@
 - TeX 发行版：TeX Live 2023+ 或 MiKTeX 25+
 - 编译引擎：XeLaTeX（必须）
 - 参考文献：Biber（`biblatex` 后端）
+- 静态检查：Python 3.9+（仅运行 `scripts/check.py` 时需要）
+- 可选导出：Pandoc 2.11+（转换为 Word 时需要）
 - 操作系统：Windows / macOS / Linux
 
 ### 字体
@@ -63,6 +65,12 @@ bash scripts/build.sh quick
 
 # 清理编译产物
 bash scripts/build.sh clean
+
+# 静态检查重复标签、引用与文件依赖（无需安装 TeX）
+bash scripts/build.sh check
+
+# 转换为 Word（需要 Pandoc）
+bash scripts/word-export.sh
 ```
 
 ---
@@ -80,15 +88,19 @@ bash scripts/build.sh clean
 ├── chapters/                    # 正文各章
 ├── figures/jxdl-logo.png        # 封面校徽/校名图标
 ├── references/references.bib    # 参考文献
-├── scripts/build.sh             # 编译脚本
-└── scripts/word-export.sh       # Pandoc 转 Word
+├── scripts/build.sh             # 编译与检查入口
+├── scripts/check.py             # LaTeX 静态检查
+├── scripts/word-export.sh       # Pandoc 转 Word
+├── scripts/chinese-gb7714-2015-numeric.csl
+├── .github/workflows/check.yml  # CI 静态检查
+└── .gitignore
 ```
 
 ---
 
 ## 格式参数摘要
 
-以下参数直接沿用北大源模板，未作改写：
+基础结构来自北大源模板，当前主文件采用以下参数：
 
 | 元素 | 参数 |
 |---|---|
@@ -103,6 +115,26 @@ bash scripts/build.sh clean
 | 页码 | 前置部分大写罗马数字，正文阿拉伯数字 |
 
 ---
+
+## 仓库检查
+
+`scripts/check.py` 使用 Python 标准库执行以下检查：
+
+- 必需文件是否存在；
+- LaTeX 标签是否重复；
+- `\ref` 等交叉引用是否具有对应标签；
+- `\cite` 等引用是否具有对应 BibTeX 条目；
+- `\input`、`\include`、图片与参考文献路径是否有效。
+
+该检查不替代 XeLaTeX 编译，但可在未安装 TeX 的环境中运行，并已接入 GitHub Actions。
+
+## Word 导出
+
+```bash
+bash scripts/word-export.sh
+```
+
+脚本将 `thesis-main.tex` 转换为 `thesis-main.docx`，使用仓库内的 GB/T 7714-2015 中文数字顺序 CSL 样式。复杂公式、图表位置、分页和样式仍需在 Word 中人工校对。
 
 ## 使用说明
 
@@ -119,3 +151,4 @@ bash scripts/build.sh clean
 - 本仓库新增/改写的主文件、说明文档与脚本按公共领域（Public Domain）提供。
 - 北京大学校徽、校名图形已从本仓库移除；本仓库不分发相关图片。
 - `figures/jxdl-logo.png` 由用户提供，版权归江西电力职业技术学院所有。
+- `scripts/chinese-gb7714-2015-numeric.csl` 来源于 [CSL Project Styles（固定提交 `23835fd`）](https://github.com/citation-style-language/styles/blob/23835fd8cdf5c89f43acfbd9116d588dbd230091/china-national-standard-gb-t-7714-2015-numeric.csl)，作者为牛耕田，贡献者为 Zeping Lee，遵循 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)；详见 `scripts/chinese-gb7714-2015-numeric.LICENSE.txt`。
