@@ -4,9 +4,9 @@
 [![Layout](https://img.shields.io/badge/Layout-PKU%20thesis-blue.svg)](https://github.com/SchmedesKamaron/pku-doctoral-thesis)
 [![Engine](https://img.shields.io/badge/Engine-XeLaTeX-green.svg)]()
 
-本仓库是**江西电力职业技术学院毕业论文** LaTeX 模板，格式完整沿用北京大学博士学位论文模板 [pku-doctoral-thesis](https://github.com/SchmedesKamaron/pku-doctoral-thesis)：页边距、字体字号、标题间距、页眉页脚、摘要环境、目录与参考文献样式均保持一致。仓库仅替换学校名称、论文类型与示例文案，并移除北京大学校徽与校名图片。
+本仓库是**江西电力职业技术学院毕业论文** LaTeX 模板，格式完整沿用北京大学博士学位论文模板 [pku-doctoral-thesis](https://github.com/SchmedesKamaron/pku-doctoral-thesis)：页边距、字体字号、标题间距、页眉页脚、摘要环境、目录与参考文献样式均保持一致。仓库替换学校名称、论文类型与示例文案，移除北京大学校徽与校名图片，并加入江西电力职业技术学院图标。
 
-校徽与校名图形未纳入仓库。封面校名为文本“江西电力职业技术学院”。
+封面使用仓库内 `figures/jxdl-logo.png`。图标包含中文校名、英文校名与“1958”字样。
 
 ---
 
@@ -21,7 +21,7 @@
 | 摘要与目录 | 中文摘要、英文 `ABSTRACT`、关键词与目录样式与北大模板一致 |
 | 参考文献 | `biblatex` + `gb7714-2015` + Biber，与北大模板一致 |
 | 文档类 | `pkuthss.cls` 派生为 `jxdlthesis.cls`，版式代码未改动 |
-| 标识图片 | 删除 `pkulogo.eps`、`pkuword.eps`；仓库不含校徽和校名字形图 |
+| 标识图片 | 删除 `pkulogo.eps`、`pkuword.eps`；新增 `figures/jxdl-logo.png` 作为封面校徽/校名图标 |
 | 文案 | 学校名称、论文类型、版权声明、原创性声明与示例条目已改为本校文本 |
 
 ---
@@ -78,6 +78,7 @@ bash scripts/build.sh clean
 ├── jxdlthesis-gbk.def           # GBK 中文标签
 ├── ctex-fontset-jxdlthesis.def  # 中文字体集配置
 ├── chapters/                    # 正文各章
+├── figures/jxdl-logo.png        # 封面校徽/校名图标
 ├── references/references.bib    # 参考文献
 ├── scripts/build.sh             # 编译脚本
 └── scripts/word-export.sh       # Pandoc 转 Word
@@ -107,7 +108,7 @@ bash scripts/build.sh clean
 
 - 本模板包含江西电力职业技术学院毕业论文正文的 LaTeX 排版结构。
 - 格式以北京大学博士学位论文模板为准。
-- 封面校名为文本形式；仓库不含校徽与校名图形。
+- 封面使用 `figures/jxdl-logo.png` 作为校徽/校名图标。
 
 ---
 
@@ -117,3 +118,4 @@ bash scripts/build.sh clean
 - `jxdlthesis.cls` 及其 `.def` 文件派生自 [pkuthss v1.9.4](https://github.com/CasperVector/pkuthss)，遵循 [LPPL 1.3c](https://www.latex-project.org/lppl/)；上游版权归 Casper Ti. Vector 等所有。
 - 本仓库新增/改写的主文件、说明文档与脚本按公共领域（Public Domain）提供。
 - 北京大学校徽、校名图形已从本仓库移除；本仓库不分发相关图片。
+- `figures/jxdl-logo.png` 由用户提供，版权归江西电力职业技术学院所有。

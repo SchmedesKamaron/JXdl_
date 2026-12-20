@@ -29,6 +29,7 @@
 %   jxdlthesis.def
 %   jxdlthesis-gbk.def
 %   jxdlthesis-utf8.def
+%   figures/jxdl-logo.png
 
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{jxdlthesis}
@@ -384,12 +385,12 @@
 	\thss@int@pdfmark{\titlepagename}{titlepage}
 	% Make the title page centered.
 	\begin{titlepage}\centering
-		% University name as plain text; logo/name artwork intentionally omitted.
+		% University emblem with Chinese/English name.
 		{%
 			\ifthss@opt@ugly%
-				{\zihao{-0}\bfseries\cuniversity}\\[0.5em]
+				\includegraphics[height = 2.2em]{figures/jxdl-logo}\\[0.5em]
 			\else%
-				{\zihao{1}\bfseries\cuniversity}\\[0.8em]
+				\includegraphics[height = 2.8em]{figures/jxdl-logo}\\[0.8em]
 			\fi%
 			{\bfseries\ifx\thesiscover\empty{\cthesisname}\else{\thesiscover}\fi}%
 		}
