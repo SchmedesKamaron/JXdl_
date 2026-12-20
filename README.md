@@ -1,4 +1,4 @@
-# 江西电力职业技术学院毕业论文 LaTeX 模板（北大格式版）
+# 江西电力职业技术学院毕业论文 LaTeX 模板
 
 [![License: LPPL](https://img.shields.io/badge/License-LPPL--1.3c-blue.svg)](https://www.latex-project.org/lppl/)
 [![Layout](https://img.shields.io/badge/Layout-PKU%20thesis-blue.svg)](https://github.com/SchmedesKamaron/pku-doctoral-thesis)
